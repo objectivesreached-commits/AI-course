@@ -1,0 +1,445 @@
+import React, { useState } from 'react';
+import { 
+  CheckCircle, 
+  XCircle, 
+  ArrowRight, 
+  HelpCircle, 
+  AlertTriangle, 
+  ChevronRight, 
+  Settings, 
+  Chrome, 
+  Users, 
+  RotateCcw,
+  MessageSquare,
+  Edit2,
+  Camera
+} from 'lucide-react';
+
+// --- Visual Mock Components (Simulated Screenshots) ---
+
+const BrowserMock = () => (
+  <div className="w-full bg-gray-100 rounded-lg border border-gray-300 overflow-hidden mb-4 shadow-sm select-none font-sans">
+    {/* Chrome Toolbar */}
+    <div className="bg-gray-200 p-2 flex items-center gap-2 border-b border-gray-300">
+      <div className="flex gap-1.5 ml-1">
+        <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+        <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+        <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+      </div>
+      <div className="flex-1 bg-white mx-3 rounded-md h-7 text-[10px] flex items-center px-3 text-gray-400 shadow-sm">
+        google.com
+      </div>
+      {/* Target Profile Icon */}
+      <div className="relative group mr-2">
+        <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-white text-[10px] font-bold border-2 border-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)] cursor-pointer z-10 relative">
+          You
+        </div>
+        <div className="absolute top-9 right-0 bg-green-700 text-white text-[10px] px-2 py-1 rounded whitespace-nowrap z-20 arrow-up">
+          1. Click This One
+        </div>
+      </div>
+      <div className="w-1"></div>
+    </div>
+    {/* Page Content */}
+    <div className="bg-white h-32 p-4 flex flex-col items-center justify-center relative opacity-60">
+       <div className="text-3xl font-bold text-gray-300 mb-4 tracking-tighter">Google</div>
+       <div className="w-2/3 h-8 rounded-full border border-gray-200 mb-4 shadow-inner"></div>
+       {/* Wrong Profile Icon */}
+       <div className="absolute top-4 right-4 flex flex-col items-center opacity-50">
+          <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-gray-500 text-xs mb-1">
+             G
+          </div>
+          <span className="text-[10px] text-red-500 font-bold line-through">Not Here</span>
+       </div>
+    </div>
+  </div>
+);
+
+const SettingsMock = () => (
+  <div className="w-full bg-white rounded-lg border border-gray-200 overflow-hidden mb-4 shadow-sm select-none text-sm font-sans">
+    <div className="border-b p-3 bg-blue-600 text-white font-medium flex items-center gap-2">
+      <Settings className="w-4 h-4" /> Chrome Settings
+    </div>
+    <div className="flex h-32">
+      <div className="w-1/3 border-r bg-gray-50 p-2 space-y-2 text-xs text-gray-500 hidden sm:block">
+        <div className="bg-blue-100 text-blue-700 p-2 rounded font-medium">You and Google</div>
+        <div className="p-2">Autofill</div>
+        <div className="p-2">Privacy and security</div>
+      </div>
+      <div className="w-full sm:w-2/3 p-4 flex flex-col justify-center">
+        <div className="flex items-center gap-3 p-3 border-2 border-green-500 bg-green-50 rounded-lg mb-2 cursor-pointer relative shadow-sm">
+          <div className="bg-white p-1.5 rounded-full border border-green-200">
+             <RotateCcw className="w-4 h-4 text-green-700"/>
+          </div>
+          <div className="flex-1">
+            <div className="font-bold text-gray-800">Sync and Google services</div>
+          </div>
+          <div className="absolute -right-2 -top-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">Click Here</div>
+        </div>
+        <div className="p-3 border border-gray-100 rounded-lg text-gray-400 text-xs flex items-center gap-2">
+          <Edit2 className="w-3 h-3"/> Customize your Chrome profile
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const ProfileEditMock = () => (
+  <div className="w-full bg-gray-50 rounded-lg border border-gray-200 p-6 mb-4 flex flex-col sm:flex-row items-center justify-around gap-6 select-none relative overflow-hidden">
+     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-400 via-yellow-400 to-green-400"></div>
+     
+     {/* Photo Edit */}
+     <div className="text-center group cursor-pointer">
+        <div className="w-20 h-20 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold mb-3 relative mx-auto shadow-md border-4 border-white">
+           A
+           <div className="absolute bottom-0 right-0 bg-white p-1.5 rounded-full shadow-md border border-gray-200 text-gray-700">
+             <Camera className="w-4 h-4" />
+           </div>
+        </div>
+        <div className="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full inline-block">
+          1. Change Photo
+        </div>
+     </div>
+     
+     <div className="h-px w-24 bg-gray-300 sm:w-px sm:h-24"></div>
+
+     {/* Theme Edit */}
+     <div className="text-center">
+        <div className="grid grid-cols-2 gap-2 mb-3 bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+           <div className="w-8 h-8 rounded-full bg-red-100 border-4 border-red-500 shadow-sm transform scale-110"></div>
+           <div className="w-8 h-8 rounded-full bg-blue-200 border border-gray-100"></div>
+           <div className="w-8 h-8 rounded-full bg-green-200 border border-gray-100"></div>
+           <div className="w-8 h-8 rounded-full bg-yellow-200 border border-gray-100"></div>
+        </div>
+        <div className="text-xs font-bold text-pink-600 bg-pink-50 border border-pink-200 px-3 py-1 rounded-full inline-block">
+          2. Pick a Theme Color
+        </div>
+     </div>
+  </div>
+);
+
+// --- Data Structure for Steps and Troubleshooting ---
+
+const STEPS = [
+  {
+    id: 1,
+    title: "Isolate Chrome Profiles",
+    description: "The most important step is ensuring you aren't mixing accounts in one browser window.",
+    icon: <Users className="h-6 w-6" />,
+    visual: <BrowserMock />,
+    instruction: "1. Look at the very top right of your Chrome window (in the frame, not the webpage).\n2. Click the small circular Profile Icon.\n3. Scroll down to the bottom of the menu and click '+ Add'.\n4. Select 'Sign in' and log in with your SECOND account.",
+    troubleshoot: {
+      options: [
+        {
+          label: "I don't see an '+ Add' button.",
+          fix: "You might be browsing in 'Guest Mode' or an Incognito window. Close all Chrome windows and open a regular one. Alternatively, click the 'Gear/Settings' icon in the profile menu to manage profiles.",
+        },
+        {
+          label: "It keeps signing me into the old account.",
+          fix: "This happens if you used the 'Add Account' button inside the Google website instead of the browser frame. Refer to the diagram above: use the top-most circle, not the one inside the page.",
+        },
+        {
+          label: "I'm on a Chromebook/School computer.",
+          fix: "Managed devices often block creating new profiles. In this case, you must use the 'Add Account' feature within the system settings, or use Incognito windows for secondary accounts.",
+        }
+      ]
+    }
+  },
+  {
+    id: 2,
+    title: "Sync & Bookmark Setup",
+    description: "Now we need to make sure your bookmarks follow you or stay separate, depending on your preference.",
+    icon: <Settings className="h-6 w-6" />,
+    visual: <SettingsMock />,
+    instruction: "1. In your newly created profile, click the 3 dots (top right) > Settings.\n2. Click 'Sync and Google Services' (often the first option).\n3. Select 'Manage what you sync'.\n4. Choose 'Customize sync' to uncheck Bookmarks if you want them separate.",
+    troubleshoot: {
+      options: [
+        {
+          label: "Sync says 'Paused'.",
+          fix: "Google pauses sync for security if you haven't used the account in a while. Click the 'Paused' button and re-enter your password to verify it's you.",
+        },
+        {
+          label: "I can't find 'Manage what you sync'.",
+          fix: "Type 'sync' in the search bar at the top of the Settings page. If it's still missing, your organization (work/school) may have disabled sync for this account.",
+        }
+      ]
+    }
+  },
+  {
+    id: 3,
+    title: "Set Profile Pictures",
+    description: "Prevent confusion by setting distinct images for each browser window.",
+    icon: <Chrome className="h-6 w-6" />,
+    visual: <ProfileEditMock />,
+    instruction: "1. Go to 'myaccount.google.com/personal-info' to change your actual avatar.\n2. CRITICAL: Open a new tab and click the 'Pencil' icon (bottom right) to set a 'Chrome Theme'.\n3. Make your Work window one color (e.g., Red) and Personal another (e.g., Blue).",
+    troubleshoot: {
+      options: [
+        {
+          label: "The picture changes on the website but not the browser corner.",
+          fix: "The browser caches images aggressively. Restart Chrome completely (close all windows). If it persists, go to Chrome Settings > You and Google > Customize your Chrome profile, and pick an avatar from the list there instead.",
+        },
+        {
+          label: "I'm not allowed to change my photo.",
+          fix: "Some work administrators lock profile photos. Instead, rely on the 'Chrome Theme Color'. Make your work window bright RED and your personal window bright BLUE so you never mix them up.",
+        }
+      ]
+    }
+  }
+];
+
+export default function GoogleAccountWizard() {
+  const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [stepStatus, setStepStatus] = useState('idle'); // idle, troubleshooting, resolved
+  const [selectedIssue, setSelectedIssue] = useState(null);
+  const [history, setHistory] = useState([]); // Track completed steps
+
+  const currentStep = STEPS[currentStepIndex];
+  const isLastStep = currentStepIndex === STEPS.length - 1;
+
+  const handleNext = () => {
+    setHistory([...history, currentStep.id]);
+    setStepStatus('idle');
+    setSelectedIssue(null);
+    if (!isLastStep) {
+      setCurrentStepIndex(prev => prev + 1);
+    } else {
+      setStepStatus('complete');
+    }
+  };
+
+  const handleProblem = () => {
+    setStepStatus('troubleshooting');
+  };
+
+  const handleIssueSelection = (issue) => {
+    setSelectedIssue(issue);
+    setStepStatus('resolved'); // We offer a resolution
+  };
+
+  const handleRetryStep = () => {
+    setStepStatus('idle');
+    setSelectedIssue(null);
+  };
+
+  // --- Render Functions ---
+
+  const renderProgressBar = () => (
+    <div className="flex items-center justify-between mb-8 px-2">
+      {STEPS.map((step, idx) => {
+        const isCompleted = history.includes(step.id);
+        const isCurrent = idx === currentStepIndex;
+        
+        return (
+          <div key={step.id} className="flex flex-col items-center flex-1 relative">
+            {/* Connector Line */}
+            {idx !== 0 && (
+              <div className={`absolute top-5 -left-1/2 w-full h-1 ${isCompleted || isCurrent ? 'bg-indigo-600' : 'bg-gray-200'}`} />
+            )}
+            
+            {/* Bubble */}
+            <div 
+              className={`w-10 h-10 rounded-full flex items-center justify-center z-10 font-bold transition-all duration-300 ${
+                isCompleted ? 'bg-indigo-600 text-white' : 
+                isCurrent ? 'bg-white border-2 border-indigo-600 text-indigo-600 scale-110 shadow-lg' : 
+                'bg-gray-100 text-gray-400'
+              }`}
+            >
+              {isCompleted ? <CheckCircle className="h-6 w-6" /> : idx + 1}
+            </div>
+            
+            {/* Label */}
+            <span className={`text-xs mt-2 font-medium ${isCurrent ? 'text-indigo-700' : 'text-gray-500'}`}>
+              {step.title}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  const renderCompletionScreen = () => (
+    <div className="flex flex-col items-center justify-center py-12 text-center animate-in fade-in zoom-in duration-500">
+      <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+        <CheckCircle className="h-12 w-12 text-green-600" />
+      </div>
+      <h2 className="text-3xl font-bold text-gray-900 mb-4">You're All Set!</h2>
+      <p className="text-gray-600 max-w-md mb-8">
+        You have successfully separated your Google profiles. You can now open separate Chrome windows for Work and Personal life without them mixing.
+      </p>
+      <button 
+        onClick={() => {
+          setCurrentStepIndex(0);
+          setHistory([]);
+          setStepStatus('idle');
+        }}
+        className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors flex items-center gap-2"
+      >
+        <RotateCcw className="h-4 w-4" /> Start Over
+      </button>
+    </div>
+  );
+
+  // --- Main Render ---
+
+  if (stepStatus === 'complete') {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <div className="bg-white max-w-2xl w-full rounded-2xl shadow-xl p-8 border border-gray-100">
+          {renderCompletionScreen()}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center p-4 md:p-8 font-sans text-gray-800">
+      
+      {/* Header */}
+      <div className="max-w-3xl w-full mb-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-indigo-900">Account Setup Wizard</h1>
+          <p className="text-indigo-600/80">Step-by-step guide to fixing your Google Accounts</p>
+        </div>
+        <div className="bg-indigo-100 p-2 rounded-lg text-indigo-700">
+          <HelpCircle className="h-6 w-6" />
+        </div>
+      </div>
+
+      <div className="bg-white max-w-3xl w-full rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col min-h-[600px]">
+        
+        {/* Progress Section */}
+        <div className="bg-gray-50 p-6 border-b border-gray-100">
+          {renderProgressBar()}
+        </div>
+
+        {/* Content Section */}
+        <div className="flex-1 p-8 relative">
+          
+          {/* Default Step View */}
+          {stepStatus === 'idle' && (
+            <div className="space-y-6 animate-in slide-in-from-right duration-300">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-indigo-50 rounded-xl text-indigo-600">
+                  {currentStep.icon}
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900">{currentStep.title}</h2>
+                  <p className="text-gray-500 mt-1">{currentStep.description}</p>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+                <h3 className="text-sm font-bold text-blue-800 uppercase tracking-wide mb-3 flex items-center gap-2">
+                   Action Required
+                </h3>
+                
+                {/* INJECTED VISUAL AID */}
+                {currentStep.visual}
+
+                <div className="space-y-2 text-gray-700 whitespace-pre-line leading-relaxed mt-4">
+                  {currentStep.instruction}
+                </div>
+              </div>
+
+              <div className="pt-4 flex gap-4">
+                <button 
+                  onClick={handleNext}
+                  className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 rounded-xl font-semibold shadow-lg shadow-indigo-200 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+                >
+                  I've completed this step <ArrowRight className="h-5 w-5" />
+                </button>
+                <button 
+                  onClick={handleProblem}
+                  className="px-6 py-4 rounded-xl font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition-colors border border-red-200 flex items-center gap-2"
+                >
+                  <XCircle className="h-5 w-5" /> Step failed
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Troubleshooting View */}
+          {stepStatus === 'troubleshooting' && (
+            <div className="space-y-6 animate-in fade-in duration-300">
+              <div className="flex items-center gap-3 text-red-600 mb-2">
+                <AlertTriangle className="h-6 w-6" />
+                <h2 className="text-xl font-bold">Let's figure this out</h2>
+              </div>
+              
+              <p className="text-gray-600 text-lg">What happened when you tried to complete the step?</p>
+
+              <div className="grid gap-3">
+                {currentStep.troubleshoot.options.map((option, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleIssueSelection(option)}
+                    className="text-left p-4 border rounded-xl hover:border-indigo-500 hover:bg-indigo-50 transition-all group"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-gray-800 group-hover:text-indigo-700">{option.label}</span>
+                      <ChevronRight className="h-5 w-5 text-gray-300 group-hover:text-indigo-500" />
+                    </div>
+                  </button>
+                ))}
+                <button
+                   onClick={() => handleIssueSelection({ label: "Something else", fix: "If none of the specific fixes worked, try restarting your computer. Often, Google's background services need a reboot to recognize new profiles." })}
+                   className="text-left p-4 border rounded-xl hover:border-gray-400 hover:bg-gray-50 transition-all text-gray-500"
+                >
+                  Something else...
+                </button>
+              </div>
+
+              <button 
+                onClick={() => setStepStatus('idle')}
+                className="text-gray-400 hover:text-gray-600 text-sm font-medium mt-4 underline"
+              >
+                Go back to instructions
+              </button>
+            </div>
+          )}
+
+          {/* Resolution/Fix View */}
+          {stepStatus === 'resolved' && selectedIssue && (
+            <div className="space-y-6 animate-in slide-in-from-bottom duration-300">
+              <div className="flex items-start gap-3">
+                 <div className="p-2 bg-amber-100 rounded-lg text-amber-600 mt-1">
+                    <MessageSquare className="h-5 w-5" />
+                 </div>
+                 <div>
+                   <h3 className="font-bold text-gray-900 text-lg">You said:</h3>
+                   <p className="text-gray-600 italic">"{selectedIssue.label}"</p>
+                 </div>
+              </div>
+
+              <div className="bg-green-50 border border-green-200 rounded-xl p-6 shadow-sm">
+                <h3 className="text-green-800 font-bold flex items-center gap-2 mb-3">
+                  <CheckCircle className="h-5 w-5" />
+                  Suggested Solution
+                </h3>
+                <p className="text-gray-800 leading-relaxed">
+                  {selectedIssue.fix}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-4">
+                <button 
+                  onClick={handleRetryStep}
+                  className="flex-1 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold shadow-md transition-colors"
+                >
+                  Okay, I'll try that
+                </button>
+                 <button 
+                  onClick={() => setStepStatus('troubleshooting')}
+                  className="px-6 py-3 text-gray-600 hover:bg-gray-100 rounded-lg font-medium transition-colors"
+                >
+                  Select a different issue
+                </button>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </div>
+    </div>
+  );
+}
